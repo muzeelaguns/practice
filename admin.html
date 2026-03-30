@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Portal | Paris Luxury Homes Estate</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        .dashboard {
+            display: none;
+        }
+
+        .login-screen {
+            display: block;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding-top: 50px;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: auto;
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 8px;
+        }
+
+        .close {
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">PARIS ADMIN</div>
+                <div class="nav-links">
+                    <a href="index.html">Back to Site</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Screen -->
+    <div id="login-section" class="admin-login-container login-screen">
+        <h2 class="text-center" style="margin-bottom: 30px;">Admin Login</h2>
+        <form id="login-form">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="text" id="username" placeholder="Enter email" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="admin-dashboard" class="container dashboard">
+        <div style="padding: 40px 0;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px;">
+                <h1>Listing Management</h1>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+
+            <!-- Agent Contact Manager -->
+            <div
+                style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin-bottom: 40px; border: 1px solid #ddd;">
+                <h3>📞 Agent Contact Manager</h3>
+                <div style="display: flex; gap: 10px;">
+                    <input type="text" id="agent-phone" placeholder="e.g. 08123492833"
+                        style="padding: 10px; width: 300px;">
+                    <button id="save-settings" class="btn" style="padding: 10px 20px;">Update Number</button>
+                </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 40px;">
+                <!-- Add New Listing -->
+                <div>
+                    <h3>Add New Listing</h3>
+                    <form id="add-listing-form"
+                        style="background: white; padding: 20px; box-shadow: var(--shadow-soft); border-radius: 8px;">
+                        <div class="form-group">
+                            <label>Title</label>
+                            <input type="text" name="title" required placeholder="e.g. Luxury 5-Bed Duplex">
+                        </div>
+                        <div class="form-group">
+                            <label>Price</label>
+                            <input type="text" name="price" required placeholder="e.g. ₦120,000,000">
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" name="location" required placeholder="e.g. Off Airport Road">
+                        </div>
+                        <div class="form-group">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                                <div>
+                                    <label>Beds</label>
+                                    <input type="number" name="beds" required>
+                                </div>
+                                <div>
+                                    <label>Baths</label>
+                                    <input type="number" name="baths" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- File Upload -->
+                        <div class="form-group">
+                            <label>Images (Select Multiple)</label>
+                            <input type="file" name="images" multiple accept="image/*">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea name="desc" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">Post Listing</button>
+                    </form>
+                </div>
+
+                <!-- Manage Listings -->
+                <div>
+                    <h3>Current Inventory</h3>
+                    <div style="overflow-x: auto;">
+                        <table id="admin-listings-table">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="document.getElementById('edit-modal').style.display='none'">&times;</span>
+            <h2>Edit Listing</h2>
+            <form id="edit-listing-form">
+                <input type="hidden" id="edit-id">
+                <div class="form-group"><label>Title</label><input type="text" id="edit-title" required></div>
+                <div class="form-group"><label>Price</label><input type="text" id="edit-price" required></div>
+                <div class="form-group"><label>Location</label><input type="text" id="edit-location" required></div>
+                <div class="form-group">
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+                        <div><label>Beds</label><input type="number" id="edit-beds" required></div>
+                        <div><label>Baths</label><input type="number" id="edit-baths" required></div>
+                    </div>
+                </div>
+                <div class="form-group"><label>Description</label><textarea id="edit-desc" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn" style="width:100%;">Update Listing</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
